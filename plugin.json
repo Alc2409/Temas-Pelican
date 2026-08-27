@@ -1,0 +1,19 @@
+{
+    "id": "voidwave-theme",
+    "name": "Voidwave Theme",
+    "author": "PhantomVoidTTV",
+    "version": "1.10.0",
+    "description": "An advanced deep-space theme with persistent account profiles, procedural cosmic weather, supernova and black-hole scenes, administrator defaults, and cinematic motion.",
+    "category": "theme",
+    "url": "https://github.com/GalaxyFSRP1/voidwave-pelican-theme",
+    "update_url": "https://raw.githubusercontent.com/GalaxyFSRP1/voidwave-pelican-theme/main/update.json",
+    "namespace": "PhantomVoidTTV\\VoidwaveTheme",
+    "class": "VoidwaveThemePlugin",
+    "panels": [
+        "admin",
+        "server",
+        "app"
+    ],
+    "panel_version": null,
+    "composer_packages": null
+}
