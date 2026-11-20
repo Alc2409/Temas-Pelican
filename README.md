@@ -6,6 +6,15 @@ An animated, neon-glass Pelican Panel theme by **PhantomVoidTTV**.
 
 Voidwave wraps the entire panel in a deep-space purple/cyan look with drifting aurora orbs, a perspective grid, twinkling stars, glowing navigation, glass cards, animated headings, polished forms, and enhanced console styling.
 
+## Download options
+
+This repository also provides two ready-to-import variants in [`THEME_OPTIONS.md`](THEME_OPTIONS.md):
+
+- **Voidwave Black/Crimson with Stars:** [`dist/voidwave-theme-black-red.zip`](dist/voidwave-theme-black-red.zip)
+- **Akatsuki Image Light:** [`dist/voidwave-theme-akatsuki-image-light.zip`](dist/voidwave-theme-akatsuki-image-light.zip), using the global Akatsuki image background with the expensive animated effects disabled.
+
+Install only one variant at a time because both packages use the same `voidwave-theme` plugin ID.
+
 ## Features
 
 - Applies to all standard Pelican panels: `admin`, `app`, and `server`
