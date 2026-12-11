@@ -1,19 +1,21 @@
 {
-    "id": "voidwave-theme",
-    "name": "Voidwave Theme",
-    "author": "PhantomVoidTTV",
-    "version": "1.10.1",
-    "description": "Static Itachi image theme for Pelican Panel with a lightweight black and crimson interface.",
+    "id": "deepfield",
+    "name": "Deepfield Crimson",
+    "author": "gurvinny",
+    "version": "2.0.3",
+    "description": "Tema Deepfield para Pelican Panel com base preta, acento carmesim puro #DC143C, Start verde, Restart azul médio e Stop/Kill vermelho forte. Edição leve sem céu animado para reduzir uso de CPU/GPU.",
     "category": "theme",
+    "license": "MIT",
+    "website": "https://github.com/gurvinny/pelican-deepfield",
     "url": "https://github.com/Alc2409/Temas-Pelican",
-    "update_url": "https://raw.githubusercontent.com/Alc2409/Temas-Pelican/main/update.json",
-    "namespace": "PhantomVoidTTV\\VoidwaveTheme",
-    "class": "VoidwaveThemePlugin",
+    "namespace": "Gurvinny\\Deepfield",
+    "class": "DeepfieldPlugin",
     "panels": [
         "admin",
-        "server",
-        "app"
+        "app",
+        "server"
     ],
-    "panel_version": null,
-    "composer_packages": null
+    "update_url": "https://raw.githubusercontent.com/Alc2409/Temas-Pelican/main/update.json",
+    "panel_version": "^1.0.0-rc.3",
+    "api_version": 1
 }
