@@ -375,13 +375,22 @@ function dressGauges(card, labels) {
             max: bar.getAttribute('aria-valuemax'),
             locale,
         });
-        const pct = g.percentText;
+        const cpuPercent = key === 'cpu' && g.unit === '%'
+            ? Math.min(100, Math.max(0, Number(String(g.value).replace(',', '.'))))
+            : null;
+        const pct = cpuPercent == null ? g.percentText : `${cpuPercent}%`;
+        const ringFill = cpuPercent == null ? g.fill : cpuPercent;
         const head = `<span class="df-meter-name">${svg(key, 'df-meter-icon')}${esc(name)}</span><span class="df-meter-pct" title="${esc(labels.share)}">${esc(pct)}</span>`;
         const value = `<span class="df-reading">${esc(g.value)}</span><span class="df-reading-unit">${esc(g.unit)}</span>`;
         const cap = `${esc(labels.of)} <strong>${esc(g.capacity ?? labels.unlimited)}</strong>`;
         const col = bar.parentElement;
         const sig = head + value + cap;
         bar.dataset.dfTone = g.tone;
+        bar.dataset.dfMetric = key;
+        bar.dataset.dfPct = pct;
+        bar.style.setProperty('--df-pct', String(ringFill));
+        bar.style.setProperty('--df-meter-color', g.tone === 'critical' ? '#ff1744' : g.tone === 'warning' ? '#f59e0b' : '#22c55e');
+        bar.parentElement?.classList.add('df-meter-col');
         bar.toggleAttribute('data-df-unlimited', g.ratio == null);
         if (col.__dfSig === sig && col.querySelector(':scope > .df-meter-head')) return;
         col.__dfSig = sig;
