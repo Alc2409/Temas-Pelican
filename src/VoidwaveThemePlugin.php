@@ -18,17 +18,17 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
     use EnvironmentWriterTrait;
     /** @var array<int, string> */
     public const VOID_GRAY = [
-        50 => '#f4f2ff',
-        100 => '#e8e5f5',
-        200 => '#d2cde4',
-        300 => '#aaa4c0',
-        400 => '#827b9b',
-        500 => '#625c79',
-        600 => '#4a455f',
-        700 => '#353047',
-        800 => '#211d31',
-        900 => '#151120',
-        950 => '#09070f',
+        50 => '#f4f4f5',
+        100 => '#e4e4e7',
+        200 => '#d4d4d8',
+        300 => '#a1a1aa',
+        400 => '#71717a',
+        500 => '#52525b',
+        600 => '#3f3f46',
+        700 => '#27272a',
+        800 => '#18181b',
+        900 => '#09090b',
+        950 => '#030303',
     ];
 
     public function getId(): string
@@ -194,11 +194,11 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
             ->defaultThemeMode(ThemeMode::Dark)
             ->colors([
                 'gray' => self::VOID_GRAY,
-                'primary' => Color::hex('#a855f7'),
-                'info' => Color::hex('#22d3ee'),
+                'primary' => Color::hex('#DC143C'),
+                'info' => Color::hex('#DC143C'),
                 'success' => Color::hex('#34d399'),
                 'warning' => Color::hex('#fbbf24'),
-                'danger' => Color::hex('#fb7185'),
+                'danger' => Color::hex('#DC143C'),
             ]);
 
         $panel->renderHook('panels::head.end', fn (): string => <<<'HTML'
@@ -208,6 +208,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
     window.__voidwaveEnhanced = true;
 
     var root = document.documentElement;
+    root.classList.add('voidwave-image-background');
     var progressTimer;
     var pointerFrame;
     var syncTimer;
@@ -648,6 +649,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
     }
 
     function initSkyEngine() {
+        if (document.documentElement.classList.contains('voidwave-image-background')) return;
         if (window.VoidwaveSky && window.VoidwaveSky.ready) return;
         var canvas = document.getElementById('voidwave-sky-canvas');
         if (!canvas || !canvas.getContext) return;
@@ -670,9 +672,9 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
         function palette() {
             var styles = getComputedStyle(root);
             return {
-                primary: styles.getPropertyValue('--vw-purple').trim() || '#a855f7',
-                cyan: styles.getPropertyValue('--vw-cyan').trim() || '#22d3ee',
-                pink: styles.getPropertyValue('--vw-pink').trim() || '#f472b6',
+                primary: styles.getPropertyValue('--vw-purple').trim() || '#DC143C',
+                cyan: styles.getPropertyValue('--vw-cyan').trim() || '#DC143C',
+                pink: styles.getPropertyValue('--vw-pink').trim() || '#DC143C',
                 warm: '#ffd6a3'
             };
         }
@@ -680,7 +682,8 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
         function resize() {
             width = Math.max(1, window.innerWidth);
             height = Math.max(1, window.innerHeight);
-            ratio = Math.min(window.devicePixelRatio || 1, 1.75);
+            /* Cap backing-store size: high-DPI canvases otherwise multiply GPU work. */
+            ratio = Math.min(window.devicePixelRatio || 1, 1.25);
             canvas.width = Math.floor(width * ratio);
             canvas.height = Math.floor(height * ratio);
             canvas.style.width = width + 'px';
@@ -690,8 +693,9 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
         }
 
         function rebuild() {
-            var count = skyPreferences.sky === 'sparse' ? 55 : (skyPreferences.sky === 'galaxy' ? 190 : 105);
-            if (width < 700) count = Math.round(count * .58);
+            /* Keep the falling-star effect visible while avoiding hundreds of arcs per frame. */
+            var count = skyPreferences.sky === 'sparse' ? 60 : (skyPreferences.sky === 'galaxy' ? 180 : 110);
+            if (width < 700) count = Math.round(count * .72);
             stars = Array.from({ length: count }, function (_, index) {
                 return {
                     x: Math.random(),
@@ -700,6 +704,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
                     size: .45 + Math.random() * 1.65,
                     phase: Math.random() * Math.PI * 2,
                     speed: .35 + Math.random() * 1.25,
+                    fall: .045 + Math.random() * .12,
                     color: index % 17 === 0 ? 'cyan' : (index % 29 === 0 ? 'pink' : (index % 37 === 0 ? 'warm' : 'white'))
                 };
             });
@@ -711,17 +716,17 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
             meteors.push({
                 x: width * (.45 + Math.random() * .7),
                 y: -30 + Math.random() * height * .42,
-                vx: -(520 + Math.random() * 520),
-                vy: 230 + Math.random() * 330,
+                vx: -(780 + Math.random() * 720),
+                vy: 360 + Math.random() * 420,
                 life: 0,
-                maxLife: .8 + Math.random() * .75,
+                maxLife: .72 + Math.random() * .72,
                 width: .8 + Math.random() * 1.4,
                 color: Math.random() > .72 ? colors.cyan : '#ffffff'
             });
         }
 
         function draw(time, force) {
-            var fps = skyPreferences.ambience === 'vivid' ? 50 : (skyPreferences.ambience === 'calm' ? 20 : 30);
+            var fps = skyPreferences.ambience === 'vivid' ? 36 : (skyPreferences.ambience === 'calm' ? 15 : 24);
             if (skyPreferences.speed === 'slow') fps = Math.max(15, fps - 8);
             if (skyPreferences.speed === 'fast') fps = Math.min(60, fps + 10);
             var motionScale = skyPreferences.speed === 'slow' ? .62 : (skyPreferences.speed === 'fast' ? 1.45 : 1);
@@ -757,6 +762,13 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
             }
 
             stars.forEach(function (star) {
+                if (animated) {
+                    star.y += star.fall * dt * motionScale;
+                    if (star.y > 1.05) {
+                        star.y = -.03;
+                        star.x = Math.random();
+                    }
+                }
                 var twinkle = animated ? .58 + Math.sin(time * .001 * star.speed * motionScale + star.phase) * .3 : .72;
                 var x = star.x * width + parallaxX * star.depth;
                 var y = star.y * height + parallaxY * star.depth;
@@ -775,7 +787,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
             context.globalAlpha = 1;
 
             if (animated) {
-                var chance = skyPreferences.sky === 'galaxy' ? .012 : (skyPreferences.sky === 'sparse' ? .002 : .005);
+                var chance = skyPreferences.sky === 'galaxy' ? .018 : (skyPreferences.sky === 'sparse' ? .004 : .009);
                 if (skyPreferences.weather === 'meteor') chance *= 5.5;
                 if (skyPreferences.weather === 'aurora') chance *= .55;
                 if (Math.random() < chance * dt * 60 * motionScale && meteors.length < 3) spawnMeteor();
@@ -868,6 +880,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
     if (connection && connection.saveData) root.classList.add('voidwave-data-saver');
 
     document.addEventListener('pointermove', function (event) {
+        if (root.classList.contains('voidwave-image-background')) return;
         if (window.VoidwaveSky && window.VoidwaveSky.pointer) window.VoidwaveSky.pointer(event);
         if (!preferences.effects) return;
 
@@ -914,6 +927,7 @@ class VoidwaveThemePlugin implements HasPluginSettings, Plugin
     }, { passive: true });
 
     document.addEventListener('click', function (event) {
+        if (root.classList.contains('voidwave-image-background')) return;
         var target = event.target.closest('.fi-btn, .fi-icon-btn, .fi-sidebar-item-btn, .fi-sidebar-item-button, .fi-tabs-item, .fi-dropdown-list-item');
         if (!target || !preferences.effects) return;
 
@@ -1000,25 +1014,7 @@ HTML);
 
         $panel->renderHook('panels::body.start', fn (): string => <<<'HTML'
 <div id="voidwave-progress" aria-hidden="true"><span></span></div>
-<div class="voidwave-ambient" aria-hidden="true">
-    <canvas id="voidwave-sky-canvas"></canvas>
-    <div class="voidwave-grid"></div>
-    <div class="voidwave-nebula"></div>
-    <div class="voidwave-celestial"><i></i><span></span></div>
-    <div class="voidwave-aurora-curtain"></div>
-    <div class="voidwave-portal"><i></i><i></i><i></i></div>
-    <div class="voidwave-orb voidwave-orb-one"></div>
-    <div class="voidwave-orb voidwave-orb-two"></div>
-    <div class="voidwave-orb voidwave-orb-three"></div>
-    <div class="voidwave-stars voidwave-stars-a"></div>
-    <div class="voidwave-stars voidwave-stars-b"></div>
-    <div class="voidwave-dust voidwave-dust-a"></div>
-    <div class="voidwave-dust voidwave-dust-b"></div>
-    <div class="voidwave-comets"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="voidwave-shards"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="voidwave-spotlight"></div>
-    <div class="voidwave-vignette"></div>
-</div>
+<div class="voidwave-image-backdrop" aria-hidden="true"></div>
 <div id="voidwave-controls">
     <button id="voidwave-back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
     <button id="voidwave-settings-toggle" type="button" hidden aria-label="Open Voidwave appearance preferences" aria-expanded="false" aria-controls="voidwave-preferences">
@@ -1040,8 +1036,8 @@ HTML);
             <button type="button" data-voidwave-option="floating" aria-pressed="true"><span><b>Floating accents</b><small>Portal, shards, icons, and widgets</small></span><em class="voidwave-option-state">On</em></button>
         </div>
         <fieldset><legend>Accent palette</legend><div class="voidwave-palettes">
-            <button type="button" data-voidwave-palette="voidwave" role="radio" aria-label="Voidwave purple and cyan" aria-checked="true"><i></i><span>Voidwave</span></button>
-            <button type="button" data-voidwave-palette="aurora" role="radio" aria-label="Aurora blue and teal" aria-checked="false"><i></i><span>Aurora</span></button>
+            <button type="button" data-voidwave-palette="voidwave" role="radio" aria-label="Voidwave black and red" aria-checked="true"><i></i><span>Voidwave</span></button>
+            <button type="button" data-voidwave-palette="aurora" role="radio" aria-label="Aurora red and black" aria-checked="false"><i></i><span>Aurora</span></button>
             <button type="button" data-voidwave-palette="ember" role="radio" aria-label="Ember orange and red" aria-checked="false"><i></i><span>Ember</span></button>
             <button type="button" data-voidwave-palette="nebula" role="radio" aria-label="Nebula pink and violet" aria-checked="false"><i></i><span>Nebula</span></button>
         </div></fieldset>
