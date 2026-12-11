@@ -450,24 +450,16 @@ class DeepfieldPlugin implements HasPluginSettings, HasTheme
         $favicon = htmlspecialchars(self::faviconDataUri(), ENT_QUOTES, 'UTF-8');
 
         return "<meta name=\"df-settings\" content=\"{$settings}\">\n"
-            ."<link rel=\"icon\" type=\"image/svg+xml\" href=\"{$favicon}\">\n";
+            ."<link rel=\"icon\" type=\"image/png\" href=\"{$favicon}\">\n";
     }
 
-    /** Aurora-orbit favicon. Literal `#` in the SVG: rawurlencode() does the escaping. */
+    /** PNG favicon supplied for the Gost Game Server identity. */
     public static function faviconDataUri(): string
     {
-        return 'data:image/svg+xml;utf8,'.rawurlencode(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            .'<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1">'
-            .'<stop offset="0" stop-color="#DC143C"/>'
-            .'<stop offset="0.5" stop-color="#b01030"/>'
-            .'<stop offset="1" stop-color="#ff1744"/>'
-            .'</linearGradient></defs>'
-            .'<rect width="64" height="64" rx="14" fill="#050614"/>'
-            .'<circle cx="32" cy="32" r="18" fill="none" stroke="url(#a)" stroke-width="3"/>'
-            .'<circle cx="32" cy="32" r="4" fill="url(#a)"/>'
-            .'</svg>'
-        );
+        $path = __DIR__.'/../resources/images/gost-favicon.png';
+        $data = @file_get_contents($path);
+
+        return $data === false ? '' : 'data:image/png;base64,'.base64_encode($data);
     }
 
     /**
