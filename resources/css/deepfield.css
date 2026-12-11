@@ -2741,6 +2741,20 @@ img.fi-sc-image {
 }
 
 
+/* ---- Gost Game Server static background test -------------------
+ * One fixed image, low opacity and no animation: visual identity without
+ * bringing back the old canvas/aurora performance cost. */
+body.fi-body::before,
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('../images/gost-background.png') center / min(78vw, 560px) no-repeat;
+    opacity: 0.13;
+}
+
 /* ---- Deepfield Crimson edition ---------------------------------
  * The public build intentionally does not mount the sky canvases. These guards
  * also protect installations that retain old hook markup during an upgrade. */
