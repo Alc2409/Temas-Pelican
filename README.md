@@ -9,25 +9,19 @@ Edição do tema Deepfield para Pelican Panel/Laravel/Filament, publicada por `A
 - Start verde;
 - Restart azul médio;
 - Stop/Kill vermelho forte;
-- céu animado, estrelas, aurora e meteoros desativados nesta edição para evitar travamentos e manter o desempenho próximo do Pelican padrão.
+- céu animado, estrelas, aurora e meteoros desativados nesta edição para reduzir uso de CPU/GPU.
 
 ## Instalação por URL
 
-No Pelican, instale usando:
+No Pelican, use somente este link direto:
 
 ```text
-https://github.com/Alc2409/Temas-Pelican/releases/download/v2.0.3-deepfield-crimson/deepfield.zip
+https://github.com/Alc2409/Temas-Pelican/releases/latest/download/deepfield.zip
 ```
 
 O arquivo `plugin.json` fica na raiz do ZIP. O tema requer Pelican `1.0.0-rc.3` ou mais recente.
 
-## Atualização
-
-O manifesto de atualização é servido em:
-
-```text
-https://raw.githubusercontent.com/Alc2409/Temas-Pelican/main/update.json
-```
+O Pelican consulta automaticamente o manifesto interno do plugin para verificar novas versões. Não é necessário informar uma segunda URL.
 
 ## Licença
 
