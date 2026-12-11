@@ -298,26 +298,6 @@ const ICONS = {
 const svg = (key, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[key]}</svg>`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/* Pelican may render power actions with a generic primary class. Mark the real
-   action by its icon/label so the Crimson edition can color it unambiguously. */
-function markPowerButtons() {
-    const group = document.querySelector('.fi-console-page .fi-header .fi-btn-group');
-    if (!group) return;
-    group.querySelectorAll('.fi-btn').forEach((btn) => {
-        const text = (btn.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        const aria = `${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''}`.toLowerCase();
-        const icon = [...(btn.querySelector('svg')?.classList || [])].join(' ').toLowerCase();
-        let role = '';
-        if (text.includes('restart') || aria.includes('restart') || icon.includes('refresh')) role = 'restart';
-        else if (text.includes('start') || aria.includes('start') || icon.includes('player-play')) role = 'start';
-        else if (text.includes('stop') || text.includes('kill') || aria.includes('stop') || aria.includes('kill') || icon.includes('player-stop')) role = 'stop';
-        if (role) btn.setAttribute('data-df-power-role', role);
-    });
-}
-markPowerButtons();
-new MutationObserver(() => requestAnimationFrame(markPowerButtons)).observe(document.body, { childList: true, subtree: true });
-
-
 function readFleetData() {
     const el = document.getElementById('df-fleet-data');
     if (!el) return null;
