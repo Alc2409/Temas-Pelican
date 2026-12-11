@@ -2857,3 +2857,42 @@ img.fi-sc-image {
         font-size: 0.76rem;
     }
 }
+
+
+/* Console client readouts: CPU and memory use real values from #server-stat-*. */
+.fi-console-page .fi-small-stat-block:has(#server-stat-cpu) > span > #server-stat-cpu,
+.fi-console-page .fi-small-stat-block:has(#server-stat-memory) > span > #server-stat-memory {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    justify-self: end;
+    border-radius: 50%;
+    background: conic-gradient(#22c55e calc(var(--df-live-pct, 0) * 1%), color-mix(in oklab, var(--df-ink) 12%, transparent) 0);
+    color: transparent;
+    font-size: 0;
+    text-shadow: none;
+    box-shadow: inset 0 0 0 1px var(--df-glass-edge), 0 0 0 1px var(--df-glass-edge);
+}
+.fi-console-page .fi-small-stat-block:has(#server-stat-cpu) > span > #server-stat-cpu::after,
+.fi-console-page .fi-small-stat-block:has(#server-stat-memory) > span > #server-stat-memory::after {
+    content: attr(data-df-live-pct);
+    position: absolute;
+    inset: 7px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--df-surface);
+    color: var(--df-ink);
+    font: 600 0.82rem/1 var(--df-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+.fi-console-page .fi-small-stat-block:has(#server-stat-cpu) > span > #server-stat-cpu[style*="--df-live-pct: 90"],
+.fi-console-page .fi-small-stat-block:has(#server-stat-memory) > span > #server-stat-memory[style*="--df-live-pct: 90"] { background: conic-gradient(#ff1744 calc(var(--df-live-pct, 0) * 1%), color-mix(in oklab, var(--df-ink) 12%, transparent) 0); }
+@media (max-width: 39.9375rem) {
+    .fi-console-page .fi-small-stat-block:has(#server-stat-cpu) > span > #server-stat-cpu,
+    .fi-console-page .fi-small-stat-block:has(#server-stat-memory) > span > #server-stat-memory { width: 64px; height: 64px; }
+    .fi-console-page .fi-small-stat-block:has(#server-stat-cpu) > span > #server-stat-cpu::after,
+    .fi-console-page .fi-small-stat-block:has(#server-stat-memory) > span > #server-stat-memory::after { inset: 6px; font-size: 0.72rem; }
+}

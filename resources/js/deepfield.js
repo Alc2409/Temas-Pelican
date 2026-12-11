@@ -678,7 +678,14 @@ function sample(now) {
     recheckDeck();
     const text = (id) => document.getElementById(id)?.textContent ?? '';
     for (const [key] of GAUGES) {
-        const r = parseReading(statText(document.getElementById(`server-stat-${key}`)));
+        const statEl = document.getElementById(`server-stat-${key}`);
+        const r = parseReading(statText(statEl));
+        if (statEl && (key === 'cpu' || key === 'memory')) {
+            const livePct = r.fraction == null ? '—' : `${Math.round(r.fraction * 1000) / 10}%`;
+            statEl.dataset.dfLivePct = livePct;
+            statEl.style.setProperty('--df-live-pct', r.fraction == null ? '0' : String(r.fraction * 100));
+            statEl.title = statText(statEl);
+        }
         tele.readings[key] = r;
         tele.target[key] = r.fraction;
     }
