@@ -1,5 +1,5 @@
 {
-    "_comment": "Deepfield Crimson: preto como base, carmesim puro #DC143C como acento, verde no Start, azul médio no Restart e vermelho forte no Stop/Kill.",
+    "_comment": "Deepfield Crimson: vermelho mais vivo na escala de acento; preto como base, verde no Start, azul médio no Restart e vermelho forte no Stop/Kill.",
     "gray": {
         "50": "#f5f5f5",
         "100": "#e5e5e5",
@@ -18,13 +18,13 @@
         "100": "#ffd9e1",
         "200": "#ffb3c2",
         "300": "#ff8097",
-        "400": "#f94d6b",
-        "500": "#DC143C",
-        "600": "#b01030",
-        "700": "#920d28",
-        "800": "#760b22",
-        "900": "#5e091b",
-        "950": "#35040e"
+        "400": "#ff5a78",
+        "500": "#ff1744",
+        "600": "#f0003c",
+        "700": "#d90036",
+        "800": "#b80030",
+        "900": "#940026",
+        "950": "#570016"
     },
     "success": {
         "50": "#ecfdf3",
@@ -57,13 +57,13 @@
         "100": "#ffe4e6",
         "200": "#fecdd3",
         "300": "#fda4af",
-        "400": "#fb7185",
+        "400": "#ff5278",
         "500": "#ff1744",
-        "600": "#e11d48",
-        "700": "#be123c",
-        "800": "#9f1239",
-        "900": "#881337",
-        "950": "#4c0519"
+        "600": "#f0003c",
+        "700": "#d90036",
+        "800": "#b80030",
+        "900": "#940026",
+        "950": "#570016"
     },
     "info": {
         "50": "#eff6ff",

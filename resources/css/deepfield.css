@@ -2751,17 +2751,25 @@ img.fi-sc-image {
     --primary-500: #16a34a;
     --primary-600: #15803d;
     --primary-700: #166534;
-    background: #16a34a;
-    color: #ffffff;
+    background: #16a34a !important;
+    color: #ffffff !important;
 }
 .fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg.icon-tabler-refresh)) {
-    background: #2563eb;
-    color: #ffffff;
+    background: #2563eb !important;
+    color: #ffffff !important;
 }
 .fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg.icon-tabler-player-stop)) {
-    background: #ff1744;
-    color: #ffffff;
+    background: #ff1744 !important;
+    color: #ffffff !important;
 }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg.icon-tabler-player-play)):hover { background: #15803d; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg.icon-tabler-refresh)):hover { background: #1d4ed8; }
-.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg.icon-tabler-player-stop)):hover { background: #e11d48; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Start" i], [title*="Start" i], :has(svg.icon-tabler-player-play)):hover { background: #15803d !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Restart" i], [title*="Restart" i], :has(svg.icon-tabler-refresh)):hover { background: #1d4ed8 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn:is([aria-label*="Stop" i], [title*="Stop" i], [aria-label*="Kill" i], [title*="Kill" i], :has(svg.icon-tabler-player-stop)):hover { background: #e11d48 !important; }
+
+/* JavaScript marks Pelican's actual header actions; this survives localized labels and Filament color classes. */
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"] { background: #16a34a !important; color: #fff !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="restart"] { background: #2563eb !important; color: #fff !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"] { background: #ff1744 !important; color: #fff !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="start"]:hover { background: #15803d !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="restart"]:hover { background: #1d4ed8 !important; }
+.fi-console-page .fi-header .fi-btn-group .fi-btn[data-df-power-role="stop"]:hover { background: #e11d48 !important; }
